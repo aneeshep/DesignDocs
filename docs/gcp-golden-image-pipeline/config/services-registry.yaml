@@ -1,0 +1,17 @@
+# Single source of truth for Tier 3 GitHub Actions matrix fan-out
+services:
+  - name: orders-api
+    os: linux
+    overlay_path: tier3/orders-api
+    deployment_repo: org/orders-api-deploy
+    pin_file_path: env/prod/image-pin.auto.tfvars
+    pin_format: tfvars # tfvars | yaml
+    owner_team: "@org/orders-team"
+
+  - name: billing-worker
+    os: windows
+    overlay_path: tier3/billing-worker
+    deployment_repo: org/billing-worker-deploy
+    pin_file_path: deploy/image.yaml
+    pin_format: yaml
+    owner_team: "@org/billing-team"
